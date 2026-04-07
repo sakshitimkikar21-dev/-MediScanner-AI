@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="fade-in">
+    <h1 style="text-align: center; margin-bottom: 2rem;">Analysis History</h1>
+    
+    <div class="card" style="max-width: 100%;">
+        {% if reports %}
+            <table class="fade-in">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Patient Name</th>
+                        <th>Report Type</th>
+                        <th>Condition</th>
+                        <th>Summary Snippet</th>
+                        <th>Download</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for report in reports %}
+                        <tr>
+                            <td>{{ report.date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ report.patient_name }}</td>
+                            <td>{{ report.report_type }}</td>
+                            <td>
+                                {% if 'Good' in report.condition %}
+                                    <span class="status-green">{{ report.condition }}</span>
+                                {% elif 'Moderate' in report.condition %}
+                                    <span class="status-yellow">{{ report.condition }}</span>
+                                {% elif 'Attention' in report.condition or 'Critical' in report.condition %}
+                                    <span class="status-red">{{ report.condition }}</span>
+                                {% else %}
+                                    {{ report.condition }}
+                                {% endif %}
+                            </td>
+                            <td>{{ report.summary[:50] }}...</td>
+                            <td>
+                                <a href="{{ url_for('download_pdf', report_id=report.id) }}" style="color: var(--primary-color);">
+                                    <i class="fas fa-file-pdf"></i> Download
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div style="text-align: center; padding: 2rem;">
+                <i class="fas fa-folder-open" style="font-size: 3rem; color: #ccc;"></i>
+                <p style="margin-top: 1rem;">No history found. Start by uploading a report!</p>
+                <a href="{{ url_for('upload') }}"><button style="max-width: 200px; margin-top: 1rem;">Upload Now</button></a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

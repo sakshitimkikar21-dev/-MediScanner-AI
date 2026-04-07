@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="fade-in">
+    <h1 style="text-align: center; margin: 2rem 0;">Hello, {{ user.name }}! 👋</h1>
+    
+    <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px;">
+        <div class="card" style="flex: 1; min-width: 250px; text-align: center; margin: 0;">
+            <h3>Total Reports</h3>
+            <p style="font-size: 3rem; color: var(--primary-color); font-weight: bold;">{{ reports_count }}</p>
+        </div>
+        
+        <div class="card" style="flex: 1; min-width: 250px; text-align: center; margin: 0;">
+            <h3>Quick Action</h3>
+            <p>Ready to analyze a new report?</p>
+            <a href="{{ url_for('upload') }}" style="text-decoration: none;">
+                <button style="margin-top: 15px;">Start Now</button>
+            </a>
+        </div>
+    </div>
+    
+    <div class="card" style="max-width: 100%; margin-top: 2rem;">
+        <h2>What's New?</h2>
+        <p>Our AI model now supports Marathi translation and voice playback!</p>
+    </div>
+</div>
+{% endblock %}
